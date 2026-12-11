@@ -462,7 +462,7 @@
             <button
               id="openInvitationBtn"
               type="button"
-              class="btn-open-shimmer w-full py-3.5 px-6 rounded-full bg-maroon hover:bg-maroonDeep text-ivory border border-antiqueGold font-sans text-[10.5px] font-medium tracking-[0.28em] uppercase transition cursor-pointer"
+              class="w-full py-3.5 px-6 rounded-full bg-maroon hover:bg-maroonDeep text-ivory border border-antiqueGold font-sans text-[10.5px] font-medium tracking-[0.28em] uppercase transition cursor-pointer"
             >
               OPEN INVITATION
             </button>
@@ -1731,8 +1731,6 @@
         document.getElementById("locReceptionVenue").textContent = venue;
         document.getElementById("locReceptionCity").textContent = appConfig.receptionCity;
 
-        document.getElementById("tlMatrimonyTime").textContent = mTime.replace(/ WITA$/, "");
-        document.getElementById("tlReceptionTime").textContent = rTime.replace(/ WITA$/, "");
         document.getElementById("rsvpDeadlineDisplay").textContent = deadline;
 
         document.getElementById("locMatrimonyMapsLink").href = appConfig.matrimonyMapsUrl;
