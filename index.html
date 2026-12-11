@@ -237,7 +237,7 @@
         animation: pulseShimmer 2.8s ease-in-out infinite;
       }
 
-      /* Optional Dynamic Text Overlay Inside Video Center Arch (>= 9.0s) */
+      /* Optional Dynamic Text Overlay Inside Video Center Arch (>= 5.0s) */
       #videoTextOverlay {
         position: absolute;
         inset: 0;
@@ -418,7 +418,7 @@
         <!-- Full-Screen Intro Video Element -->
         <video id="introVideo" playsinline preload="auto" muted class="relative z-10"></video>
 
-        <!-- Optional Dynamic Text Overlay on Video (>= 9.0s when toggled ON) -->
+        <!-- Optional Dynamic Text Overlay on Video (>= 5.0s when toggled ON) -->
         <div id="videoTextOverlay">
           <div class="bg-ivory/82 backdrop-blur-xs border border-antiqueGold/60 px-6 py-5 rounded-[4px] shadow-lg max-w-[310px]">
             <p class="font-sans text-[9px] tracking-[0.32em] uppercase text-earthBrown/80 mb-1.5">THE WEDDING OF</p>
@@ -1151,9 +1151,9 @@
               <button id="clearVideoBtn" type="button" class="font-sans text-[9px] tracking-[0.14em] uppercase text-maroon underline cursor-pointer">Reset Video</button>
             </div>
 
-            <!-- Toggle Dynamic Text Overlay on Video (>= 9.0s) -->
+            <!-- Toggle Dynamic Text Overlay on Video (>= 5.0s) -->
             <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="font-body text-[15px] text-earthBrown"> Tampilkan teks mempelai di atas video (detik ke-9) </span>
+              <span class="font-body text-[15px] text-earthBrown"> Tampilkan teks mempelai di atas video (detik ke-5) </span>
               <input id="toggleVideoOverlayCheckbox" type="checkbox" class="w-4 h-4 accent-maroon cursor-pointer" />
             </label>
           </div>
@@ -1574,10 +1574,10 @@
         const bar = document.getElementById("videoProgressBar");
         const textOverlay = document.getElementById("videoTextOverlay");
         const startTime = performance.now();
-        const duration = 3500;
+        const duration = 6500;
 
         if (appConfig.showDynamicOverlayOnVideo) {
-          setTimeout(() => textOverlay.classList.add("is-visible"), 900);
+          setTimeout(() => textOverlay.classList.add("is-visible"), 5000);
         }
 
         function step(now) {
@@ -1634,9 +1634,9 @@
         const pct = (introVideo.currentTime / introVideo.duration) * 100;
         document.getElementById("videoProgressBar").style.width = `${pct}%`;
 
-        // Optional Dynamic Text Overlay on Video starting at >= 9.0s
+        // Optional Dynamic Text Overlay on Video starting at >= 5.0s
         const overlay = document.getElementById("videoTextOverlay");
-        if (appConfig.showDynamicOverlayOnVideo && introVideo.currentTime >= 9.0) {
+        if (appConfig.showDynamicOverlayOnVideo && introVideo.currentTime >= 5.0) {
           overlay.classList.add("is-visible");
         } else {
           overlay.classList.remove("is-visible");
@@ -1946,7 +1946,7 @@
           try {
             localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
           } catch (err) {}
-          showToast(e.target.checked ? "Overlay teks video diaktifkan (detik ke-9)" : "Overlay teks video dimatikan");
+          showToast(e.target.checked ? "Overlay teks video diaktifkan (detik ke-5)" : "Overlay teks video dimatikan");
         });
 
         // Floating Audio Equalizer Button
