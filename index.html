@@ -1269,7 +1269,7 @@
         rsvpWhatsappNumber: "6285868380911",
         introVideoUrl: "wedding.mp4",
         songUrl: "sound.mp3",
-        showDynamicOverlayOnVideo: false,
+        showDynamicOverlayOnVideo: true,
       };
 
       const STORAGE_CFG_KEY = "regina_ricci_wedding_cfg_v1";
@@ -1678,7 +1678,13 @@
         try {
           const raw = localStorage.getItem(STORAGE_CFG_KEY);
           if (raw) {
-            appConfig = { ...CONFIG, ...JSON.parse(raw) };
+            const savedConfig = JSON.parse(raw);
+            appConfig = { ...CONFIG, ...savedConfig };
+            if (savedConfig.overlayMigrated !== true) {
+              appConfig.showDynamicOverlayOnVideo = true;
+              appConfig.overlayMigrated = true;
+              localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
+            }
             // Migrate old saved defaults so the bundled media stays active
             if (appConfig.introVideoUrl === "video_1.mp4") {
               appConfig.introVideoUrl = CONFIG.introVideoUrl;
