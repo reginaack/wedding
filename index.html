@@ -479,20 +479,13 @@
   ====================================================================== -->
     <main id="mainInvitation" class="relative mx-auto w-full max-w-[480px] min-h-screen bg-ivory shadow-2xl overflow-x-hidden pb-[56px]">
       <!-- ===================================================================
-         STICKY TOP HEADER (MONOGRAM + 3-LINE HAMBURGER CUSTOMIZER)
+         STICKY TOP HEADER (MONOGRAM)
     ==================================================================== -->
       <header id="topHeader" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-5 py-3.5 flex items-center justify-between">
         <a href="#home" aria-label="Scroll to Top" class="w-9 h-9 rounded-full border border-ivory/75 flex items-center justify-center text-ivory hover:border-antiqueGold transition">
           <span id="headerMonogram" class="font-display text-[10px] tracking-[0.14em] uppercase">R &amp; R</span>
         </a>
 
-        <button id="openDrawerBtn" type="button" aria-label="Open Media & Customizer Menu" class="p-2 text-ivory hover:text-champagne transition cursor-pointer">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
       </header>
 
       <!-- ===================================================================
@@ -1108,143 +1101,6 @@
       </nav>
     </main>
 
-    <!-- =====================================================================
-       MEDIA & INVITATION CUSTOMIZER DRAWER (TOP-RIGHT MENU ≡)
-  ====================================================================== -->
-    <div id="customizerDrawer" class="fixed inset-0 z-[100] hidden">
-      <div id="drawerBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
-
-      <div class="relative z-10 ml-auto w-full max-w-[430px] h-full bg-ivory text-earthBrown overflow-y-auto p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
-        <div>
-          <div class="flex items-center justify-between pb-4 border-b border-earthBrown/20 mb-5">
-            <div>
-              <p class="font-sans text-[9px] tracking-[0.28em] uppercase text-antiqueGold">MEDIA &amp; STUDIO</p>
-              <h2 class="font-display text-[25px] text-earthBrown">Pengaturan Undangan</h2>
-            </div>
-            <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-full border border-earthBrown/25 flex items-center justify-center text-earthBrown hover:bg-champagne cursor-pointer">✕</button>
-          </div>
-
-          <!-- Replay Opening Video Button -->
-          <button
-            id="replayIntroBtn"
-            type="button"
-            class="w-full py-2.5 px-4 mb-5 bg-earthBrown hover:bg-maroon text-ivory font-sans text-[9.5px] tracking-[0.24em] uppercase flex items-center justify-center gap-2 transition cursor-pointer"
-          >
-            <span>↻ Replay Opening Video</span>
-          </button>
-
-          <!-- 1. VIDEO INTRO ATTACHMENT (wedding.mp4) -->
-          <div class="bg-champagne/65 border border-antiqueGold/45 p-4 rounded-[4px] mb-5">
-            <div class="flex items-center justify-between mb-1.5">
-              <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-maroon font-semibold">1. Video Pembuka (wedding.mp4)</p>
-              <span id="drawerVideoBadge" class="font-sans text-[8.5px] px-2 py-0.5 bg-ivory text-earthBrown border border-antiqueGold/40"> Default File </span>
-            </div>
-            <p class="font-body text-[15px] text-earthBrown/85 mb-3">Lampirkan file video pembuka (<strong>.mp4</strong>) dari perangkat Anda (tersimpan otomatis di IndexedDB):</p>
-
-            <label class="block w-full text-center py-2.5 px-4 bg-maroon hover:bg-maroonDeep text-ivory font-sans text-[9.5px] tracking-[0.22em] uppercase cursor-pointer transition mb-2.5">
-              <span>+ Pilih File Video (.MP4)</span>
-              <input id="drawerVideoInput" type="file" accept="video/mp4,video/*" class="hidden" />
-            </label>
-
-            <div class="flex items-center justify-between text-[12px] mb-3 pb-2 border-b border-earthBrown/15">
-              <span id="drawerVideoFilename" class="font-body italic text-earthBrown/80 truncate max-w-[220px]">wedding.mp4</span>
-              <button id="clearVideoBtn" type="button" class="font-sans text-[9px] tracking-[0.14em] uppercase text-maroon underline cursor-pointer">Reset Video</button>
-            </div>
-
-            <!-- Toggle Dynamic Text Overlay on Video (>= 5.0s) -->
-            <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="font-body text-[15px] text-earthBrown"> Tampilkan teks mempelai di atas video (detik ke-5) </span>
-              <input id="toggleVideoOverlayCheckbox" type="checkbox" class="w-4 h-4 accent-maroon cursor-pointer" />
-            </label>
-          </div>
-
-          <!-- 2. WEDDING SONG ATTACHMENT (.MP3 / .M4A / .WAV) -->
-          <div class="bg-linen/85 border border-earthBrown/20 p-4 rounded-[4px] mb-5">
-            <div class="flex items-center justify-between mb-1.5">
-              <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-maroon font-semibold">2. Lampirkan Lagu Pernikahan</p>
-              <span id="drawerSongBadge" class="font-sans text-[8.5px] px-2 py-0.5 bg-ivory text-earthBrown border border-antiqueGold/40"> Default </span>
-            </div>
-            <p class="font-body text-[15px] text-earthBrown/85 mb-3">Upload lagu (<strong>.mp3 / .m4a / .wav</strong>) atau tempel URL audio:</p>
-
-            <label class="block w-full text-center py-2.5 px-4 bg-earthBrown hover:bg-maroon text-ivory font-sans text-[9.5px] tracking-[0.22em] uppercase cursor-pointer transition mb-2.5">
-              <span>+ Pilih File Lagu (.MP3 / .M4A / .WAV)</span>
-              <input id="drawerSongInput" type="file" accept="audio/*" class="hidden" />
-            </label>
-
-            <div class="flex gap-2 mb-2">
-              <input
-                id="drawerSongUrlInput"
-                type="url"
-                placeholder="Atau tempel URL file audio..."
-                class="flex-1 bg-ivory border border-earthBrown/25 px-3 py-1.5 font-body text-[15px] text-earthBrown focus:outline-none focus:border-maroon"
-              />
-              <button id="applySongUrlBtn" type="button" class="px-3 py-1.5 bg-maroon text-ivory font-sans text-[9px] tracking-[0.18em] uppercase cursor-pointer">Pakai</button>
-            </div>
-
-            <div class="flex items-center justify-between text-[12px]">
-              <span id="drawerSongFilename" class="font-body italic text-earthBrown/80 truncate max-w-[220px]">Menggunakan audio video / piano</span>
-              <button id="clearSongBtn" type="button" class="font-sans text-[9px] tracking-[0.14em] uppercase text-maroon underline cursor-pointer">Reset Lagu</button>
-            </div>
-          </div>
-
-          <!-- 3. PERSONALIZED GUEST LINK GENERATOR (?to=) -->
-          <div class="bg-champagne/45 border border-antiqueGold/35 p-4 rounded-[4px] mb-5">
-            <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-maroon font-semibold mb-1.5">3. Link Tamu (?to=Nama+Tamu)</p>
-            <div class="flex gap-2 mb-2">
-              <input id="drawerGuestInput" type="text" value="Gabby, Monik &amp; Raihan Hilmy Mene Unair" class="flex-1 bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[17px] text-earthBrown" />
-              <button id="copyGuestLinkBtn" type="button" class="px-3.5 py-1.5 bg-maroon text-ivory font-sans text-[9px] tracking-[0.18em] uppercase cursor-pointer">Copy Link</button>
-            </div>
-            <p id="guestLinkPreview" class="font-mono text-[10px] text-earthBrown/75 break-all bg-ivory p-2 border border-earthBrown/15">?to=Gabby%2C+Monik+%26+Raihan+Hilmy+Mene+Unair</p>
-          </div>
-
-          <!-- 4. EDIT BRIDE, GROOM, TIME, VENUE & DATE -->
-          <div class="space-y-3">
-            <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-maroon font-semibold">4. Edit Detail Acara</p>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75 mb-1">Bride's Name</label>
-                <input id="cfgBride" type="text" placeholder="[BRIDE'S NAME]" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-              </div>
-              <div>
-                <label class="block font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75 mb-1">Groom's Name</label>
-                <input id="cfgGroom" type="text" placeholder="[GROOM'S NAME]" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75 mb-1">Holy Matrimony Time</label>
-                <input id="cfgMatrimonyTime" type="text" placeholder="10:00 WITA" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-              </div>
-              <div>
-                <label class="block font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75 mb-1">Reception Time</label>
-                <input id="cfgReceptionTime" type="text" placeholder="18:30 WITA" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-              </div>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75">Reception Venue</label>
-                <button type="button" id="presetApurvaBtn" class="font-sans text-[8.5px] text-maroon underline cursor-pointer">Use The Apurva Kempinski</button>
-              </div>
-              <input id="cfgVenue" type="text" placeholder="The Apurva Kempinski" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-            </div>
-
-            <div>
-              <label class="block font-sans text-[8.5px] uppercase tracking-wider text-earthBrown/75 mb-1">RSVP Deadline Date</label>
-              <input id="cfgRsvpDeadline" type="text" placeholder="20 June 2027" class="w-full bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[16px]" />
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-5 mt-6 border-t border-earthBrown/20 flex items-center justify-between gap-3">
-          <button id="resetConfigBtn" type="button" class="px-4 py-2.5 border border-earthBrown/30 font-sans text-[9.5px] tracking-[0.2em] uppercase cursor-pointer">Reset</button>
-          <button id="saveConfigBtn" type="button" class="flex-1 py-2.5 bg-maroon text-ivory font-sans text-[9.5px] tracking-[0.22em] uppercase cursor-pointer">Simpan Perubahan</button>
-        </div>
-      </div>
-    </div>
-
     <!-- Background Music Audio Player -->
     <audio id="bgMusic" loop preload="auto"></audio>
 
@@ -1391,12 +1247,8 @@
         if (savedVideo && savedVideo.blob) {
           introVideo.src = URL.createObjectURL(savedVideo.blob);
           videoLabel = savedVideo.filename;
-          document.getElementById("drawerVideoFilename").textContent = savedVideo.filename;
-          document.getElementById("drawerVideoBadge").textContent = "Tersimpan";
         } else {
           introVideo.src = appConfig.introVideoUrl;
-          document.getElementById("drawerVideoFilename").textContent = appConfig.introVideoUrl;
-          document.getElementById("drawerVideoBadge").textContent = "Default File";
         }
 
         // Load Wedding Song from IndexedDB or CONFIG.songUrl
@@ -1405,20 +1257,13 @@
           bgMusic.src = URL.createObjectURL(savedSong.blob);
           hasExternalSong = true;
           songLabel = savedSong.filename;
-          document.getElementById("drawerSongFilename").textContent = savedSong.filename;
-          document.getElementById("drawerSongBadge").textContent = "Terlampir";
         } else if (appConfig.songUrl && appConfig.songUrl.trim() !== "") {
           bgMusic.src = appConfig.songUrl.trim();
           hasExternalSong = true;
           songLabel = "URL Audio";
-          document.getElementById("drawerSongFilename").textContent = appConfig.songUrl.trim();
-          document.getElementById("drawerSongUrlInput").value = appConfig.songUrl.trim();
-          document.getElementById("drawerSongBadge").textContent = "URL Aktif";
         } else {
           hasExternalSong = false;
           bgMusic.removeAttribute("src");
-          document.getElementById("drawerSongFilename").textContent = "Audio bawaan video / piano";
-          document.getElementById("drawerSongBadge").textContent = "Default";
         }
 
         updateMediaStatusLabels(videoLabel, songLabel);
@@ -1667,11 +1512,6 @@
         document.getElementById("vidOverlayGuest").textContent = guestName;
         document.getElementById("rsvpGuestScript").textContent = guestName;
         document.getElementById("rsvpGuestInput").value = guestName;
-        document.getElementById("drawerGuestInput").value = guestName;
-
-        const encoded = encodeURIComponent(guestName).replace(/%20/g, "+");
-        const base = window.location.origin && window.location.origin !== "null" ? `${window.location.origin}${window.location.pathname}` : "https://your-wedding-site.com/";
-        document.getElementById("guestLinkPreview").textContent = `${base}?to=${encoded}`;
       }
 
       function loadSavedConfig() {
@@ -1742,14 +1582,6 @@
         document.getElementById("locMatrimonyMapsLink").href = appConfig.matrimonyMapsUrl;
         document.getElementById("locReceptionMapsLink").href = appConfig.receptionMapsUrl;
 
-        // Sync Customizer Inputs
-        document.getElementById("toggleVideoOverlayCheckbox").checked = Boolean(appConfig.showDynamicOverlayOnVideo);
-        document.getElementById("cfgBride").value = bride === CONFIG.brideName ? "" : bride;
-        document.getElementById("cfgGroom").value = groom === CONFIG.groomName ? "" : groom;
-        document.getElementById("cfgMatrimonyTime").value = mTime === CONFIG.matrimonyTime ? "" : mTime;
-        document.getElementById("cfgReceptionTime").value = rTime === CONFIG.receptionTime ? "" : rTime;
-        document.getElementById("cfgVenue").value = venue === CONFIG.receptionVenue ? "" : venue;
-        document.getElementById("cfgRsvpDeadline").value = deadline === CONFIG.rsvpDeadline ? "" : deadline;
       }
 
       // =========================================================================
@@ -1874,87 +1706,6 @@
         // Open Invitation Control
         document.getElementById("openInvitationBtn").addEventListener("click", startVideoIntroSequence);
 
-        // Quick Video Upload from Customizer Drawer
-        async function handleVideoFileSelected(file) {
-          if (!file) return;
-          await saveMedia("introVideo", file, file.name);
-          introVideo.src = URL.createObjectURL(file);
-          document.getElementById("drawerVideoFilename").textContent = file.name;
-          document.getElementById("drawerVideoBadge").textContent = "Tersimpan";
-          const songLabel = document.getElementById("drawerSongFilename").textContent;
-          updateMediaStatusLabels(file.name, songLabel);
-          showToast(`Video "${file.name}" berhasil dilampirkan!`);
-        }
-
-        document.getElementById("drawerVideoInput").addEventListener("change", (e) => {
-          handleVideoFileSelected(e.target.files[0]);
-        });
-
-        // Quick Song Upload from Customizer Drawer
-        async function handleSongFileSelected(file) {
-          if (!file) return;
-          await saveMedia("weddingSong", file, file.name);
-          bgMusic.src = URL.createObjectURL(file);
-          hasExternalSong = true;
-          document.getElementById("drawerSongFilename").textContent = file.name;
-          document.getElementById("drawerSongBadge").textContent = "Terlampir";
-          const videoLabel = document.getElementById("drawerVideoFilename").textContent;
-          updateMediaStatusLabels(videoLabel, file.name);
-          if (introCompleted) {
-            startBackgroundMusic(false);
-          }
-          showToast(`Lagu "${file.name}" berhasil dilampirkan!`);
-        }
-
-        document.getElementById("drawerSongInput").addEventListener("change", (e) => {
-          handleSongFileSelected(e.target.files[0]);
-        });
-
-        // Song URL Attachment
-        document.getElementById("applySongUrlBtn").addEventListener("click", async () => {
-          const urlVal = document.getElementById("drawerSongUrlInput").value.trim();
-          if (!urlVal) return;
-          await clearMedia("weddingSong");
-          appConfig.songUrl = urlVal;
-          try {
-            localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
-          } catch (e) {}
-          bgMusic.src = urlVal;
-          hasExternalSong = true;
-          document.getElementById("drawerSongFilename").textContent = urlVal;
-          document.getElementById("drawerSongBadge").textContent = "URL Aktif";
-          if (introCompleted) startBackgroundMusic(false);
-          showToast("URL lagu berhasil dipasang!");
-        });
-
-        // Clear Video / Song
-        document.getElementById("clearVideoBtn").addEventListener("click", async () => {
-          await clearMedia("introVideo");
-          await initializeMediaSources();
-          showToast("Video dikembalikan ke default (wedding.mp4)");
-        });
-
-        document.getElementById("clearSongBtn").addEventListener("click", async () => {
-          await clearMedia("weddingSong");
-          appConfig.songUrl = CONFIG.songUrl;
-          document.getElementById("drawerSongUrlInput").value = appConfig.songUrl;
-          try {
-            localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
-          } catch (e) {}
-          pauseBackgroundMusic();
-          await initializeMediaSources();
-          showToast("Lagu dikembalikan ke default (sound.mp3)");
-        });
-
-        // Toggle Dynamic Overlay on Video
-        document.getElementById("toggleVideoOverlayCheckbox").addEventListener("change", (e) => {
-          appConfig.showDynamicOverlayOnVideo = e.target.checked;
-          try {
-            localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
-          } catch (err) {}
-          showToast(e.target.checked ? "Overlay teks video diaktifkan (detik ke-5)" : "Overlay teks video dimatikan");
-        });
-
         // Floating Audio Equalizer Button
         document.getElementById("floatingAudioBtn").addEventListener("click", () => {
           if (isMusicPlaying) {
@@ -2020,62 +1771,6 @@
           document.execCommand("copy");
           document.body.removeChild(temp);
           showToast("Pesan konfirmasi RSVP disalin!");
-        });
-
-        // Customizer Drawer Open/Close/Replay
-        const drawer = document.getElementById("customizerDrawer");
-        document.getElementById("openDrawerBtn").addEventListener("click", () => drawer.classList.remove("hidden"));
-        document.getElementById("closeDrawerBtn").addEventListener("click", () => drawer.classList.add("hidden"));
-        document.getElementById("drawerBackdrop").addEventListener("click", () => drawer.classList.add("hidden"));
-        document.getElementById("replayIntroBtn").addEventListener("click", () => {
-          drawer.classList.add("hidden");
-          replayVideoIntro();
-        });
-
-        // Guest Link Generator
-        document.getElementById("drawerGuestInput").addEventListener("input", (e) => updateGuestUI(e.target.value));
-        document.getElementById("copyGuestLinkBtn").addEventListener("click", () => {
-          const linkText = document.getElementById("guestLinkPreview").textContent;
-          const temp = document.createElement("textarea");
-          temp.value = linkText;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-          showToast(`Link tamu untuk ${guestName} disalin!`);
-        });
-
-        // Reception venue preset
-        document.getElementById("presetApurvaBtn").addEventListener("click", () => {
-          document.getElementById("cfgVenue").value = "The Apurva Kempinski";
-        });
-
-        // Save & Reset Details
-        document.getElementById("saveConfigBtn").addEventListener("click", () => {
-          appConfig = {
-            ...appConfig,
-            brideName: document.getElementById("cfgBride").value.trim() || CONFIG.brideName,
-            groomName: document.getElementById("cfgGroom").value.trim() || CONFIG.groomName,
-            matrimonyTime: document.getElementById("cfgMatrimonyTime").value.trim() || CONFIG.matrimonyTime,
-            receptionTime: document.getElementById("cfgReceptionTime").value.trim() || CONFIG.receptionTime,
-            receptionVenue: document.getElementById("cfgVenue").value.trim() || CONFIG.receptionVenue,
-            rsvpDeadline: document.getElementById("cfgRsvpDeadline").value.trim() || CONFIG.rsvpDeadline,
-          };
-          try {
-            localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig));
-          } catch (e) {}
-          applyConfigToDOM();
-          drawer.classList.add("hidden");
-          showToast("Detail undangan berhasil disimpan");
-        });
-
-        document.getElementById("resetConfigBtn").addEventListener("click", () => {
-          appConfig = { ...CONFIG };
-          try {
-            localStorage.removeItem(STORAGE_CFG_KEY);
-          } catch (e) {}
-          applyConfigToDOM();
-          showToast("Detail undangan dikembalikan ke awal");
         });
 
         // Scroll Reveal Observer & Scroll Spy
