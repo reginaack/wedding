@@ -426,7 +426,7 @@
             <p id="vidOverlayDate" class="font-sans text-[9.5px] tracking-[0.24em] uppercase text-earthBrown mb-3">FRIDAY, 2 JULY 2027</p>
             <div class="w-12 h-[0.75px] bg-antiqueGold mx-auto mb-2.5"></div>
             <p class="font-body italic text-[14px] text-earthBrown/80">Dear</p>
-            <p id="vidOverlayGuest" class="font-display font-semibold text-[18px] text-earthBrown">Guest</p>
+            <p id="vidOverlayGuest" class="font-display font-semibold text-[18px] text-earthBrown">Gabby, Monik &amp; Raihan Hilmy Mene Unair</p>
           </div>
         </div>
 
@@ -449,7 +449,7 @@
           <div class="w-full max-w-[330px] flex flex-col items-center">
             <div class="w-full bg-ivory/92 border border-antiqueGold/65 rounded-[6px] px-6 py-5 shadow-2xl mb-6">
               <p class="font-body italic text-[15px] text-earthBrown/80 mb-0.5">Dear</p>
-              <p id="gateGuestName" class="font-display font-semibold text-[24px] text-maroon leading-snug mb-1.5">Guest</p>
+              <p id="gateGuestName" class="font-display font-semibold text-[24px] text-maroon leading-snug mb-1.5">Gabby, Monik &amp; Raihan Hilmy Mene Unair</p>
               <div class="flex items-center justify-center gap-2 max-w-[140px] mx-auto my-2">
                 <span class="h-[0.75px] flex-1 bg-antiqueGold/60"></span>
                 <span class="w-1.5 h-1.5 rotate-45 bg-antiqueGold"></span>
@@ -860,7 +860,7 @@
         <div class="reveal mb-7">
           <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-earthBrown/80 mb-2">LET US KNOW</p>
 
-          <p id="rsvpGuestScript" class="font-vibes text-[38px] text-antiqueGold leading-tight mb-2">Guest</p>
+          <p id="rsvpGuestScript" class="font-vibes text-[38px] text-antiqueGold leading-tight mb-2">Gabby, Monik &amp; Raihan Hilmy Mene Unair</p>
 
           <p class="font-body text-[17.5px] text-earthBrown/90 leading-relaxed">Kindly RSVP by <span id="rsvpDeadlineDisplay" class="font-semibold text-maroon">30 June 2027</span>.</p>
         </div>
@@ -1103,10 +1103,10 @@
           <div class="bg-champagne/45 border border-antiqueGold/35 p-4 rounded-[4px] mb-5">
             <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-maroon font-semibold mb-1.5">3. Link Tamu (?to=Nama+Tamu)</p>
             <div class="flex gap-2 mb-2">
-              <input id="drawerGuestInput" type="text" value="Guest" class="flex-1 bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[17px] text-earthBrown" />
+              <input id="drawerGuestInput" type="text" value="Gabby, Monik &amp; Raihan Hilmy Mene Unair" class="flex-1 bg-ivory border border-earthBrown/25 px-3 py-1.5 font-display text-[17px] text-earthBrown" />
               <button id="copyGuestLinkBtn" type="button" class="px-3.5 py-1.5 bg-maroon text-ivory font-sans text-[9px] tracking-[0.18em] uppercase cursor-pointer">Copy Link</button>
             </div>
-            <p id="guestLinkPreview" class="font-mono text-[10px] text-earthBrown/75 break-all bg-ivory p-2 border border-earthBrown/15">?to=Reree+Imoetttt</p>
+            <p id="guestLinkPreview" class="font-mono text-[10px] text-earthBrown/75 break-all bg-ivory p-2 border border-earthBrown/15">?to=Gabby%2C+Monik+%26+Raihan+Hilmy+Mene+Unair</p>
           </div>
 
           <!-- 4. EDIT BRIDE, GROOM, TIME, VENUE & DATE -->
@@ -1190,7 +1190,7 @@
       const DB_STORE = "mediaFiles";
 
       let appConfig = { ...CONFIG };
-      let guestName = "Guest";
+      let guestName = "Gabby, Monik & Raihan Hilmy Mene Unair";
       let selectedAttendance = "YES, I'LL BE THERE";
       let hasExternalSong = false;
       let hasValidVideo = false;
@@ -1566,15 +1566,15 @@
         try {
           const params = new URLSearchParams(window.location.search);
           const to = params.get("to");
-          guestName = to && to.trim() ? to.trim() : "Guest";
+          guestName = to && to.trim() ? to.trim() : "Gabby, Monik & Raihan Hilmy Mene Unair";
         } catch (e) {
-          guestName = "Guest";
+          guestName = "Gabby, Monik & Raihan Hilmy Mene Unair";
         }
         updateGuestUI(guestName);
       }
 
       function updateGuestUI(name) {
-        guestName = name || "Guest";
+        guestName = name || "Gabby, Monik & Raihan Hilmy Mene Unair";
         document.getElementById("gateGuestName").textContent = guestName;
         document.getElementById("vidOverlayGuest").textContent = guestName;
         document.getElementById("rsvpGuestScript").textContent = guestName;
